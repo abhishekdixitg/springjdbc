@@ -7,9 +7,9 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-import springjdbc.dao.StudentDao;
-import springjdbc.model.Student;
 import springjdbcconfig.config.JdbcConfig;
+import springjdbcconfig.dao.StudentDao;
+import springjdbcconfig.model.Student;
 
 public class SpringConfigApplication {
 	public static void main(String[] args) {
@@ -18,8 +18,8 @@ public class SpringConfigApplication {
 		JdbcTemplate template = context.getBean("jdbcTemplate", JdbcTemplate.class);
 
 		Student student = new Student();
-		student.setId("100005");
-		student.setName("Ek Aur Ek Abhishek");
+		student.setId("100006");
+		student.setName("Ek Aur Ek ek Abhishek");
 
 		StudentDao studentDao = context.getBean("studentDao", StudentDao.class);
 		studentDao.insert(student);
@@ -29,5 +29,9 @@ public class SpringConfigApplication {
 		for (Map<String, Object> row : students) {
 			System.out.println(row.get("id") + " - " + row.get("name"));
 		}
+
+		Student studentData = studentDao.getStudent("100005");
+
+		System.out.println(studentData);
 	}
 }

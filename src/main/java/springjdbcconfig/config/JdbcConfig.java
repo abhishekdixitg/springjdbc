@@ -6,15 +6,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
-import springjdbc.dao.StudentDao;
-import springjdbc.dao.StudentDaoImpl;
+import springjdbcconfig.dao.StudentDao;
+import springjdbcconfig.dao.StudentDaoImpl;
 
 public class JdbcConfig {
 
 	@Bean("ds")
 	public DataSource getDataSource() {
 		DriverManagerDataSource ds = new DriverManagerDataSource();
-		ds.setDriverClassName("com.mysql.jdbc.Driver");
+		ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
 		ds.setUrl("jdbc:mysql://localhost:3306/bulk_operation_tool");
 		ds.setUsername("root");
 		ds.setPassword("aabbhhii");
